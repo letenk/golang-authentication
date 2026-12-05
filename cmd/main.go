@@ -71,6 +71,7 @@ func main() {
 	}))
 	e.Use(middleware.Recover())
 	e.Use(rest.CORS(cfg.Application.AllowedOrigins()))
+	e.Use(rest.BodyLimit(cfg.Application.BodyLimitOrDefault()))
 	e.Use(middleware.Secure())
 
 	rest.SetupRouteHandler(e, dbConnection, jwtConfig)
