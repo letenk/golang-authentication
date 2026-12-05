@@ -4,6 +4,16 @@ All notable changes to this boilerplate. Versions are git tags; see "Using This 
 
 Versioning: versions stay on `v1` (Go needs a `/v2` module path for `v2+` tags, which a template gains nothing from). A release that breaks existing projects says so under **Breaking** and lists what to do under **Upgrade notes**.
 
+## [Unreleased]
+
+### Breaking
+
+- **Request body limit.** Requests with a body larger than `APPLICATION_BODY_LIMIT` (64KiB when unset or empty) get 413. The app refuses to start when the value is not a positive size such as `64KiB` or `1MiB`.
+
+### Upgrade notes
+
+1. If an endpoint accepts bodies larger than 64KiB (file uploads, bulk imports), set `APPLICATION_BODY_LIMIT` high enough. `K`/`M` are powers of 1000; `KiB`/`MiB` are powers of 1024.
+
 ## [v1.1.0] - 2026-11-27
 
 ### Breaking
