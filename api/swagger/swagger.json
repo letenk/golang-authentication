@@ -1,7 +1,7 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.\nSuccessful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.",
+        "description": "Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.\nSuccessful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.\nAny endpoint returns 413 when the request body is larger than APPLICATION_BODY_LIMIT (64KiB by default).",
         "title": "Go Auth System API",
         "contact": {},
         "version": "1.0"

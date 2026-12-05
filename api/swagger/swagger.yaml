@@ -240,6 +240,7 @@ info:
   description: |-
     Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.
     Successful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.
+    Any endpoint returns 413 when the request body is larger than APPLICATION_BODY_LIMIT (64KiB by default).
   title: Go Auth System API
   version: "1.0"
 paths:
