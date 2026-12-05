@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+
+	"github.com/labstack/gommon/bytes"
 )
 
 type AppConfig struct {
@@ -20,6 +22,23 @@ type ApplicationConfig struct {
 	Port string `mapstructure:"port"`
 	// Comma-separated origins allowed to call the API from a browser, with cookies.
 	CORSAllowedOrigins string `mapstructure:"cors_allowed_origins"`
+	// Largest accepted request body, in Echo's size format ("64KiB", "1MiB").
+	// Empty means DefaultBodyLimit.
+	BodyLimit string `mapstructure:"body_limit"`
+}
+
+// DefaultBodyLimit is used when application.body_limit is empty. KiB is 1,024
+// bytes; Echo reads "K" as 1,000.
+const DefaultBodyLimit = "64KiB"
+
+// BodyLimitOrDefault returns BodyLimit trimmed, or DefaultBodyLimit when it is
+// empty. The fallback lives here rather than in NewAppConfig because an env
+// var set to "" overrides defaults (AllowEmptyEnv).
+func (a ApplicationConfig) BodyLimitOrDefault() string {
+	if limit := strings.TrimSpace(a.BodyLimit); limit != "" {
+		return limit
+	}
+	return DefaultBodyLimit
 }
 
 // AllowedOrigins returns CORSAllowedOrigins split on commas, trimmed, without empty entries.
@@ -133,6 +152,13 @@ func (c *AppConfig) Validate() error {
 			return fmt.Errorf("application.cors_allowed_origins must list exact origins without wildcards in production, got %q",
 				c.Application.CORSAllowedOrigins)
 		}
+	}
+
+	// Echo panics on a limit it cannot parse, and its parser accepts zero and
+	// negative sizes, so reject them here with a clear message.
+	if limit, err := bytes.Parse(c.Application.BodyLimitOrDefault()); err != nil || limit <= 0 {
+		return fmt.Errorf("application.body_limit must be a positive size such as 64KiB or 1MiB, got %q",
+			c.Application.BodyLimit)
 	}
 
 	if c.Database.Configs.User == "" {

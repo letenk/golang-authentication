@@ -1258,7 +1258,7 @@ var SwaggerInfo = &swag.Spec{
 	BasePath:         "/api/v1",
 	Schemes:          []string{},
 	Title:            "Go Auth System API",
-	Description:      "Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.\nSuccessful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.",
+	Description:      "Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.\nSuccessful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.\nAny endpoint returns 413 when the request body is larger than APPLICATION_BODY_LIMIT (64KiB by default).",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

@@ -330,6 +330,7 @@ APPLICATION_NAME=auth-system
 APPLICATION_ENV=development             # development | staging | production (anything else stops the app)
 APPLICATION_PORT=8080
 APPLICATION_CORS_ALLOWED_ORIGINS=http://localhost:3000   # comma-separated; required in production, no "*"
+APPLICATION_BODY_LIMIT=64KiB            # larger requests get 413; empty means 64KiB; KiB=1024, K=1000
 
 # Database
 DB_CONFIGS_HOST=localhost

@@ -21,6 +21,7 @@ import (
 // @version		1.0
 // @description	Authentication boilerplate API: register, login, token refresh, sessions, email verification and password reset.
 // @description	Successful and failed responses share one envelope: {code, message, data, error, errors, serverTime}.
+// @description	Any endpoint returns 413 when the request body is larger than APPLICATION_BODY_LIMIT (64KiB by default).
 // @BasePath		/api/v1
 //
 // @securityDefinitions.apikey	BearerAuth
@@ -71,6 +72,7 @@ func main() {
 	}))
 	e.Use(middleware.Recover())
 	e.Use(rest.CORS(cfg.Application.AllowedOrigins()))
+	e.Use(rest.BodyLimit(cfg.Application.BodyLimitOrDefault()))
 	e.Use(middleware.Secure())
 
 	rest.SetupRouteHandler(e, dbConnection, jwtConfig)

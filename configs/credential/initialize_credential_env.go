@@ -101,6 +101,7 @@ func bindEnvVariables(v *viper.Viper) {
 	v.BindEnv("application.port")
 	v.BindEnv("application.mode")
 	v.BindEnv("application.cors_allowed_origins")
+	v.BindEnv("application.body_limit")
 
 	// Database
 	v.BindEnv("db.configs.host")
